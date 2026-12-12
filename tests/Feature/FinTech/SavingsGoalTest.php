@@ -89,3 +89,30 @@ test('user cannot modify or contribute to another users savings goal', function 
     $this->actingAs($intruder)->delete(route('savings.destroy', $goal))
         ->assertForbidden();
 });
+
+test('savings ledger entries cannot be mutated directly and deleting a funded goal refunds wallet', function () {
+    $user = User::factory()->create();
+    $wallet = Wallet::factory()->create(['user_id' => $user->id, 'balance' => '1000.00', 'is_primary' => true]);
+
+    $this->actingAs($user)->post(route('savings.store'), [
+        'name' => 'Camera Fund',
+        'target_amount' => '800.00',
+        'wallet_id' => $wallet->id,
+        'initial_deposit' => '300.00',
+    ])->assertRedirect(route('savings.index'));
+
+    $goal = SavingsGoal::query()->where('user_id', $user->id)->firstOrFail();
+    $depositTx = Transaction::query()->where('wallet_id', $wallet->id)->firstOrFail();
+
+    expect($wallet->refresh()->balance)->toBe('700.00');
+
+    // Direct deletion/editing of savings ledger entry is forbidden
+    $this->actingAs($user)->delete(route('transactions.destroy', $depositTx))->assertForbidden();
+
+    // Deleting the funded savings goal atomically returns $300.00 to the wallet
+    $this->actingAs($user)->delete(route('savings.destroy', $goal))
+        ->assertRedirect(route('savings.index'));
+
+    expect($wallet->refresh()->balance)->toBe('1000.00')
+        ->and(SavingsGoal::query()->find($goal->id))->toBeNull();
+});

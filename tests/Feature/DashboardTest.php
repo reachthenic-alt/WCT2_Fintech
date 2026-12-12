@@ -47,6 +47,16 @@ test('dashboard computes real financial KPIs and category breakdown', function (
         'occurred_at' => now(),
     ]);
 
+    // Savings deposits are internal allocations and must not inflate expense breakdown
+    Transaction::factory()->create([
+        'user_id' => $user->id,
+        'wallet_id' => $wallet->id,
+        'category_id' => null,
+        'type' => TransactionType::SavingsDeposit,
+        'amount' => '300.00',
+        'occurred_at' => now(),
+    ]);
+
     $this->actingAs($user)
         ->get(route('dashboard'))
         ->assertOk()
@@ -73,12 +83,20 @@ test('database seeder produces demo data with reconciled wallet balances', funct
     foreach ($wallets as $wallet) {
         $credits = Transaction::query()
             ->where('wallet_id', $wallet->id)
-            ->whereIn('type', [TransactionType::Income->value, TransactionType::TransferIn->value])
+            ->whereIn('type', [
+                TransactionType::Income->value,
+                TransactionType::TransferIn->value,
+                TransactionType::SavingsWithdrawal->value,
+            ])
             ->sum('amount');
 
         $debits = Transaction::query()
             ->where('wallet_id', $wallet->id)
-            ->whereIn('type', [TransactionType::Expense->value, TransactionType::TransferOut->value])
+            ->whereIn('type', [
+                TransactionType::Expense->value,
+                TransactionType::TransferOut->value,
+                TransactionType::SavingsDeposit->value,
+            ])
             ->sum('amount');
 
         expect(Money::sub((string) $credits, (string) $debits))->toBe($wallet->balance);

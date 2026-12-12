@@ -145,6 +145,42 @@ test('updating and deleting a transaction reverses prior wallet balance changes'
     expect($wallet->refresh()->balance)->toBe('500.00');
 });
 
+test('deleting an income transaction whose funds were already spent is rejected', function () {
+    $user = User::factory()->create();
+    $wallet = Wallet::factory()->create(['user_id' => $user->id, 'balance' => '0.00']);
+    $incomeCat = Category::factory()->system()->income()->create();
+    $expenseCat = Category::factory()->system()->create(['type' => CategoryType::Expense]);
+
+    $this->actingAs($user)->post(route('transactions.store'), [
+        'wallet_id' => $wallet->id,
+        'category_id' => $incomeCat->id,
+        'type' => TransactionType::Income->value,
+        'amount' => '200.00',
+        'description' => 'Freelance Deposit',
+        'occurred_at' => now()->toDateTimeString(),
+    ]);
+
+    $this->actingAs($user)->post(route('transactions.store'), [
+        'wallet_id' => $wallet->id,
+        'category_id' => $expenseCat->id,
+        'type' => TransactionType::Expense->value,
+        'amount' => '150.00',
+        'description' => 'Hardware Purchase',
+        'occurred_at' => now()->toDateTimeString(),
+    ]);
+
+    $income = Transaction::query()
+        ->where('wallet_id', $wallet->id)
+        ->where('type', TransactionType::Income->value)
+        ->firstOrFail();
+
+    $this->actingAs($user)->delete(route('transactions.destroy', $income))
+        ->assertSessionHasErrors('transaction');
+
+    expect($wallet->refresh()->balance)->toBe('50.00')
+        ->and(Transaction::query()->find($income->id))->not->toBeNull();
+});
+
 test('user cannot edit or delete another users transaction', function () {
     $owner = User::factory()->create();
     $intruder = User::factory()->create();

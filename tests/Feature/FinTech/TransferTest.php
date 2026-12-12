@@ -149,3 +149,31 @@ test('transfer fails atomically when recipient has no active wallet', function (
         ->and(Transfer::query()->count())->toBe(0)
         ->and(Transaction::query()->count())->toBe(0);
 });
+
+test('cross-currency transfer is rejected without modifying wallet balances', function () {
+    $sender = User::factory()->create();
+    $receiver = User::factory()->create();
+
+    $eurWallet = Wallet::factory()->create([
+        'user_id' => $sender->id,
+        'currency' => 'EUR',
+        'balance' => '500.00',
+        'is_primary' => true,
+    ]);
+    $usdWallet = Wallet::factory()->create([
+        'user_id' => $receiver->id,
+        'currency' => 'USD',
+        'balance' => '100.00',
+        'is_primary' => true,
+    ]);
+
+    $this->actingAs($sender)->post(route('transfers.store'), [
+        'sender_wallet_id' => $eurWallet->id,
+        'recipient_email' => $receiver->email,
+        'amount' => '50.00',
+    ])->assertSessionHasErrors('amount');
+
+    expect($eurWallet->refresh()->balance)->toBe('500.00')
+        ->and($usdWallet->refresh()->balance)->toBe('100.00')
+        ->and(Transfer::query()->count())->toBe(0);
+});
