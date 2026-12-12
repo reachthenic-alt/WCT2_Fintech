@@ -178,7 +178,12 @@ function submitTransfer(): void {
                                         v-for="peer in recipients"
                                         :key="peer.id"
                                         type="button"
-                                        class="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs transition hover:border-emerald-500/50 hover:bg-emerald-500/10"
+                                        class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition"
+                                        :class="
+                                            form.recipient_email === peer.email
+                                                ? 'border-emerald-500 bg-emerald-500/15 font-medium text-emerald-700 dark:text-emerald-300'
+                                                : 'border-border bg-muted/40 hover:border-emerald-500/50 hover:bg-emerald-500/10'
+                                        "
                                         @click="pickRecipient(peer.email)"
                                     >
                                         <UserCheck class="size-3" />
@@ -199,6 +204,22 @@ function submitTransfer(): void {
                                 placeholder="50.00"
                                 required
                             />
+                            <p
+                                v-if="
+                                    selectedWallet &&
+                                    Number(form.amount) >
+                                        Number(selectedWallet.balance)
+                                "
+                                class="text-xs text-rose-600 dark:text-rose-400"
+                            >
+                                Amount exceeds your available balance of
+                                {{
+                                    formatCurrency(
+                                        selectedWallet.balance,
+                                        selectedWallet.currency,
+                                    )
+                                }}.
+                            </p>
                             <InputError :message="form.errors.amount" />
                         </div>
 

@@ -54,13 +54,19 @@ class TransactionController extends Controller
             ->pluck('total', 'type');
 
         $incomeSum = Money::add(
-            (string) ($totalsByType->get(TransactionType::Income->value) ?? '0.00'),
-            (string) ($totalsByType->get(TransactionType::TransferIn->value) ?? '0.00'),
+            Money::add(
+                (string) ($totalsByType->get(TransactionType::Income->value) ?? '0.00'),
+                (string) ($totalsByType->get(TransactionType::TransferIn->value) ?? '0.00'),
+            ),
+            (string) ($totalsByType->get(TransactionType::SavingsWithdrawal->value) ?? '0.00'),
         );
 
         $expenseSum = Money::add(
-            (string) ($totalsByType->get(TransactionType::Expense->value) ?? '0.00'),
-            (string) ($totalsByType->get(TransactionType::TransferOut->value) ?? '0.00'),
+            Money::add(
+                (string) ($totalsByType->get(TransactionType::Expense->value) ?? '0.00'),
+                (string) ($totalsByType->get(TransactionType::TransferOut->value) ?? '0.00'),
+            ),
+            (string) ($totalsByType->get(TransactionType::SavingsDeposit->value) ?? '0.00'),
         );
 
         $paginator = $query->paginate(12)->withQueryString();
@@ -73,7 +79,7 @@ class TransactionController extends Controller
             'type' => $tx->type->value,
             'type_label' => $tx->type->label(),
             'is_credit' => $tx->type->isCredit(),
-            'is_editable' => $tx->transfer_id === null,
+            'is_editable' => $tx->transfer_id === null && $tx->type->isMutable(),
             'amount' => $tx->amount,
             'balance_after' => $tx->balance_after,
             'description' => $tx->description,

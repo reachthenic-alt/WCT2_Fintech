@@ -17,7 +17,7 @@ final class Money
     {
         $raw = trim((string) $amount);
 
-        if (! is_numeric($raw)) {
+        if (! is_numeric($raw) || preg_match('/^-?\d+(\.\d+)?$/', $raw) !== 1) {
             throw new InvalidArgumentException("Invalid monetary amount [{$raw}].");
         }
 

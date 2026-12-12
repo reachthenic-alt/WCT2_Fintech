@@ -238,6 +238,10 @@ function executeDelete(): void {
                         <option value="expense">Expense</option>
                         <option value="transfer_in">Transfer In</option>
                         <option value="transfer_out">Transfer Out</option>
+                        <option value="savings_deposit">Savings Deposit</option>
+                        <option value="savings_withdrawal">
+                            Savings Withdrawal
+                        </option>
                     </select>
 
                     <select
@@ -335,7 +339,114 @@ function executeDelete(): void {
                 </EmptyState>
 
                 <div v-else class="space-y-4">
-                    <div class="overflow-x-auto">
+                    <!-- Mobile Card List -->
+                    <div class="space-y-3 md:hidden">
+                        <div
+                            v-for="tx in transactions.data"
+                            :key="`mobile-${tx.id}`"
+                            class="rounded-lg border border-border bg-card p-3.5"
+                        >
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="truncate font-medium">
+                                        {{ tx.description }}
+                                    </p>
+                                    <p
+                                        class="mt-0.5 font-mono text-[11px] text-muted-foreground"
+                                    >
+                                        {{ tx.reference }}
+                                    </p>
+                                </div>
+                                <p
+                                    class="shrink-0 font-semibold tabular-nums"
+                                    :class="
+                                        tx.is_credit
+                                            ? 'text-emerald-600 dark:text-emerald-400'
+                                            : 'text-foreground'
+                                    "
+                                >
+                                    {{
+                                        formatSignedCurrency(
+                                            tx.amount,
+                                            Boolean(tx.is_credit),
+                                            tx.wallet.currency,
+                                        )
+                                    }}
+                                </p>
+                            </div>
+                            <div
+                                class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
+                            >
+                                <div class="flex items-center gap-2">
+                                    <Badge
+                                        v-if="tx.category"
+                                        variant="outline"
+                                        class="gap-1.5"
+                                    >
+                                        <span
+                                            class="size-2 rounded-full"
+                                            :style="{
+                                                backgroundColor:
+                                                    tx.category.color,
+                                            }"
+                                        />
+                                        {{ tx.category.name }}
+                                    </Badge>
+                                    <Badge v-else variant="secondary">
+                                        {{ tx.type_label }}
+                                    </Badge>
+                                    <span>{{ tx.wallet.name }}</span>
+                                </div>
+                                <span>{{ tx.occurred_date }}</span>
+                            </div>
+                            <div
+                                class="mt-2.5 flex items-center justify-between border-t border-border pt-2 text-xs"
+                            >
+                                <span
+                                    class="text-muted-foreground tabular-nums"
+                                >
+                                    {{
+                                        tx.balance_after !== null
+                                            ? `Bal ${formatCurrency(tx.balance_after, tx.wallet.currency)}`
+                                            : ''
+                                    }}
+                                </span>
+                                <div
+                                    v-if="tx.is_editable"
+                                    class="flex items-center gap-1"
+                                >
+                                    <Button
+                                        size="sm"
+                                        variant="ghost"
+                                        @click="openEdit(tx)"
+                                    >
+                                        <Pencil class="size-3.5" />
+                                        Edit
+                                    </Button>
+                                    <Button
+                                        size="sm"
+                                        variant="ghost"
+                                        @click="confirmDelete(tx)"
+                                    >
+                                        <Trash2
+                                            class="size-3.5 text-rose-500"
+                                        />
+                                        Delete
+                                    </Button>
+                                </div>
+                                <span
+                                    v-else
+                                    class="inline-flex items-center gap-1 text-muted-foreground"
+                                >
+                                    <Lock class="size-3" />
+                                    Locked
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Ledger Table -->
+                    <div class="hidden overflow-x-auto md:block">
                         <table class="w-full text-left text-sm">
                             <thead
                                 class="border-b border-border text-xs text-muted-foreground"
@@ -460,7 +571,7 @@ function executeDelete(): void {
                                         <span
                                             v-else
                                             class="inline-flex items-center gap-1 text-xs text-muted-foreground"
-                                            title="Transfer ledger entries are immutable"
+                                            title="Transfer and savings ledger entries are immutable"
                                         >
                                             <Lock class="size-3" />
                                             Locked

@@ -276,7 +276,8 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                                         :style="{
                                             backgroundColor:
                                                 tx.category?.color ??
-                                                (tx.type === 'transfer_in'
+                                                (tx.type === 'transfer_in' ||
+                                                tx.type === 'savings_withdrawal'
                                                     ? '#10B981'
                                                     : '#0284C7'),
                                         }"
@@ -304,7 +305,8 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                                         class="text-sm font-semibold tabular-nums"
                                         :class="
                                             tx.type === 'income' ||
-                                            tx.type === 'transfer_in'
+                                            tx.type === 'transfer_in' ||
+                                            tx.type === 'savings_withdrawal'
                                                 ? 'text-emerald-600 dark:text-emerald-400'
                                                 : 'text-foreground'
                                         "
@@ -313,7 +315,9 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                                             formatSignedCurrency(
                                                 tx.amount,
                                                 tx.type === 'income' ||
-                                                    tx.type === 'transfer_in',
+                                                    tx.type === 'transfer_in' ||
+                                                    tx.type ===
+                                                        'savings_withdrawal',
                                                 tx.wallet.currency,
                                             )
                                         }}
@@ -448,12 +452,18 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                         </Button>
                     </CardHeader>
                     <CardContent>
-                        <p
+                        <div
                             v-if="summary.budgets.length === 0"
-                            class="text-sm text-muted-foreground"
+                            class="flex items-center justify-between gap-2 text-sm text-muted-foreground"
                         >
-                            Create a monthly budget to monitor spending limits.
-                        </p>
+                            <span
+                                >Create a monthly budget to monitor spending
+                                limits.</span
+                            >
+                            <Button size="sm" variant="outline" as-child>
+                                <Link :href="budgetsIndex()">Create</Link>
+                            </Button>
+                        </div>
                         <div v-else class="space-y-3.5">
                             <div
                                 v-for="budget in summary.budgets"
@@ -519,12 +529,18 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                         </Button>
                     </CardHeader>
                     <CardContent>
-                        <p
+                        <div
                             v-if="summary.savingsGoals.length === 0"
-                            class="text-sm text-muted-foreground"
+                            class="flex items-center justify-between gap-2 text-sm text-muted-foreground"
                         >
-                            Set a savings target to start setting funds aside.
-                        </p>
+                            <span
+                                >Set a savings target to start setting funds
+                                aside.</span
+                            >
+                            <Button size="sm" variant="outline" as-child>
+                                <Link :href="savingsIndex()">New Goal</Link>
+                            </Button>
+                        </div>
                         <div v-else class="space-y-3.5">
                             <div
                                 v-for="goal in summary.savingsGoals"

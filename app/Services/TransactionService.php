@@ -91,8 +91,8 @@ class TransactionService
      */
     public function update(Transaction $transaction, array $data): Transaction
     {
-        if ($transaction->transfer_id !== null) {
-            throw new WalletException('Transfer ledger entries cannot be modified.');
+        if ($transaction->transfer_id !== null || ! $transaction->type->isMutable()) {
+            throw new WalletException('Transfer and savings ledger entries cannot be modified directly.');
         }
 
         $nextType = TransactionType::from($data['type']);
@@ -185,8 +185,8 @@ class TransactionService
 
     public function delete(Transaction $transaction): void
     {
-        if ($transaction->transfer_id !== null) {
-            throw new WalletException('Transfer ledger entries cannot be deleted.');
+        if ($transaction->transfer_id !== null || ! $transaction->type->isMutable()) {
+            throw new WalletException('Transfer and savings ledger entries cannot be deleted directly.');
         }
 
         DB::transaction(function () use ($transaction): void {

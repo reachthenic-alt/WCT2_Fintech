@@ -31,7 +31,9 @@ export type TransactionType =
     | 'income'
     | 'expense'
     | 'transfer_in'
-    | 'transfer_out';
+    | 'transfer_out'
+    | 'savings_deposit'
+    | 'savings_withdrawal';
 
 export type TransactionItem = {
     id: number;

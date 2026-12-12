@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, router, useForm } from '@inertiajs/vue3';
 import {
     ArrowUpCircle,
     Lock,
@@ -133,11 +133,10 @@ function submitEdit(): void {
 
 function toggleFreeze(wallet: WalletItem): void {
     const nextStatus = wallet.status === 'active' ? 'frozen' : 'active';
-    useForm({ status: nextStatus }).patch(
+    router.patch(
         WalletController.update.url(wallet.id),
-        {
-            preserveScroll: true,
-        },
+        { status: nextStatus },
+        { preserveScroll: true },
     );
 }
 </script>
@@ -330,7 +329,8 @@ function toggleFreeze(wallet: WalletItem): void {
                                     class="py-3 pr-4 text-right font-semibold tabular-nums"
                                     :class="
                                         tx.type === 'income' ||
-                                        tx.type === 'transfer_in'
+                                        tx.type === 'transfer_in' ||
+                                        tx.type === 'savings_withdrawal'
                                             ? 'text-emerald-600 dark:text-emerald-400'
                                             : 'text-foreground'
                                     "
@@ -339,7 +339,9 @@ function toggleFreeze(wallet: WalletItem): void {
                                         formatSignedCurrency(
                                             tx.amount,
                                             tx.type === 'income' ||
-                                                tx.type === 'transfer_in',
+                                                tx.type === 'transfer_in' ||
+                                                tx.type ===
+                                                    'savings_withdrawal',
                                             tx.wallet.currency,
                                         )
                                     }}

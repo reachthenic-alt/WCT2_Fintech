@@ -198,9 +198,9 @@ class DashboardService
                 continue;
             }
 
-            if ($row->type->isCredit()) {
+            if ($row->type === TransactionType::Income || $row->type === TransactionType::TransferIn) {
                 $buckets[$key]['income'] = Money::add($buckets[$key]['income'], $row->amount);
-            } else {
+            } elseif ($row->type === TransactionType::Expense || $row->type === TransactionType::TransferOut) {
                 $buckets[$key]['expenses'] = Money::add($buckets[$key]['expenses'], $row->amount);
             }
         }

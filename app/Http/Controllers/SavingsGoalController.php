@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\SavingsGoalStatus;
 use App\Exceptions\WalletException;
 use App\Http\Requests\SavingsGoal\SavingsGoalMovementRequest;
 use App\Http\Requests\SavingsGoal\StoreSavingsGoalRequest;
@@ -66,7 +67,7 @@ class SavingsGoalController extends Controller
                 'totalTarget' => $totalTarget,
                 'totalSaved' => $totalSaved,
                 'overallPercentage' => min(100.0, Money::percentage($totalSaved, $totalTarget)),
-                'completedCount' => $goals->where('status.value', 'completed')->count(),
+                'completedCount' => $goals->filter(fn (SavingsGoal $g): bool => $g->status === SavingsGoalStatus::Completed)->count(),
             ],
             'wallets' => $user->wallets()->active()->orderByDesc('is_primary')->orderBy('id')->get(['id', 'name', 'currency', 'balance', 'is_primary'])->map(fn (Wallet $w): array => [
                 'id' => $w->id,
@@ -193,13 +194,25 @@ class SavingsGoalController extends Controller
         return to_route('savings.index');
     }
 
-    public function destroy(SavingsGoal $savingsGoal): RedirectResponse
+    public function destroy(Request $request, SavingsGoal $savingsGoal, SavingsGoalService $savingsGoalService): RedirectResponse
     {
         Gate::authorize('delete', $savingsGoal);
 
-        $savingsGoal->delete();
+        $user = $request->user();
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Savings goal deleted.']);
+        if (! $user instanceof User) {
+            abort(403);
+        }
+
+        try {
+            $savingsGoalService->delete($user, $savingsGoal);
+        } catch (WalletException $e) {
+            Inertia::flash('toast', ['type' => 'error', 'message' => $e->getMessage()]);
+
+            return back()->withErrors(['goal' => $e->getMessage()]);
+        }
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Savings goal deleted and any saved funds returned to your wallet.']);
 
         return to_route('savings.index');
     }

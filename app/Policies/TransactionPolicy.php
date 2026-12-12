@@ -24,11 +24,15 @@ class TransactionPolicy
 
     public function update(User $user, Transaction $transaction): bool
     {
-        return $transaction->user_id === $user->id && $transaction->transfer_id === null;
+        return $transaction->user_id === $user->id
+            && $transaction->transfer_id === null
+            && $transaction->type->isMutable();
     }
 
     public function delete(User $user, Transaction $transaction): bool
     {
-        return $transaction->user_id === $user->id && $transaction->transfer_id === null;
+        return $transaction->user_id === $user->id
+            && $transaction->transfer_id === null
+            && $transaction->type->isMutable();
     }
 }

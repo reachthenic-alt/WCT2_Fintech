@@ -470,6 +470,11 @@ function executeDelete(): void {
                         </div>
                     </div>
 
+                    <p class="text-xs text-muted-foreground">
+                        Leave dates blank to automatically track the current
+                        week, month, or year.
+                    </p>
+
                     <DialogFooter class="gap-2">
                         <Button
                             type="button"

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import { Wallet } from '@lucide/vue';
 import { home } from '@/routes';
 
 defineProps<{
@@ -21,11 +21,9 @@ defineProps<{
                         class="flex flex-col items-center gap-2 font-medium"
                     >
                         <div
-                            class="mb-1 flex h-9 w-9 items-center justify-center rounded-md"
+                            class="mb-1 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs dark:bg-emerald-500"
                         >
-                            <AppLogoIcon
-                                class="size-9 fill-current text-[var(--foreground)] dark:text-white"
-                            />
+                            <Wallet class="size-5" />
                         </div>
                         <span class="sr-only">{{ title }}</span>
                     </Link>

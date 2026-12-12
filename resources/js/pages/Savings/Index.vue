@@ -84,6 +84,7 @@ const goalForm = useForm({
     target_amount: '',
     wallet_id: '',
     target_date: '',
+    status: 'active' as 'active' | 'completed' | 'paused',
     color: '#0F766E',
     initial_deposit: '',
 });
@@ -99,6 +100,7 @@ function openCreate(): void {
     goalForm.target_amount = '';
     goalForm.wallet_id = props.wallets[0] ? String(props.wallets[0].id) : '';
     goalForm.target_date = '';
+    goalForm.status = 'active';
     goalForm.color = '#0F766E';
     goalForm.initial_deposit = '';
     goalForm.clearErrors();
@@ -111,6 +113,7 @@ function openEdit(goal: SavingsGoalItem): void {
     goalForm.target_amount = goal.target_amount;
     goalForm.wallet_id = goal.wallet_id ? String(goal.wallet_id) : '';
     goalForm.target_date = goal.target_date ?? '';
+    goalForm.status = goal.status;
     goalForm.color = goal.color;
     goalForm.initial_deposit = '';
     goalForm.clearErrors();
@@ -491,6 +494,19 @@ function executeDelete(): void {
                                 :message="goalForm.errors.initial_deposit"
                             />
                         </div>
+
+                        <div v-else class="grid gap-2">
+                            <Label for="goal-status">Goal Status</Label>
+                            <select
+                                id="goal-status"
+                                v-model="goalForm.status"
+                                class="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs"
+                            >
+                                <option value="active">Active</option>
+                                <option value="paused">Paused</option>
+                            </select>
+                            <InputError :message="goalForm.errors.status" />
+                        </div>
                     </div>
 
                     <div class="grid gap-2">
@@ -615,7 +631,7 @@ function executeDelete(): void {
         <ConfirmDialog
             v-model:open="deleteDialogOpen"
             title="Delete Savings Goal?"
-            description="Deleting this goal removes the goal tracker record."
+            description="Deleting this goal will automatically return any remaining saved balance back to your active wallet."
             confirm-label="Delete Goal"
             :processing="deleteProcessing"
             @confirm="executeDelete"

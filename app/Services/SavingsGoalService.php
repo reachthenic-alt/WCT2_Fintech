@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Enums\CategoryType;
 use App\Enums\SavingsGoalStatus;
 use App\Enums\TransactionType;
 use App\Exceptions\InsufficientBalanceException;
@@ -17,10 +16,6 @@ use Illuminate\Support\Str;
 
 class SavingsGoalService
 {
-    public function __construct(
-        private CategoryService $categoryService,
-    ) {}
-
     /**
      * @param  array{
      *     name: string,
@@ -161,17 +156,15 @@ class SavingsGoalService
 
             $lockedWallet->update(['balance' => $newWalletBalance]);
 
-            $category = $this->categoryService->getSystemCategory('other', CategoryType::Expense);
-
             Transaction::query()->create([
                 'user_id' => $user->id,
                 'wallet_id' => $lockedWallet->id,
-                'category_id' => $category->id,
+                'category_id' => null,
                 'transfer_id' => null,
-                'type' => TransactionType::Expense,
+                'type' => TransactionType::SavingsDeposit,
                 'amount' => $normalizedAmount,
                 'balance_after' => $newWalletBalance,
-                'description' => "Savings contribution: {$lockedGoal->name}",
+                'description' => "Savings deposit: {$lockedGoal->name}",
                 'occurred_at' => now(),
                 'reference' => 'TXN-'.now()->format('Ymd').'-'.Str::upper(Str::random(8)),
                 'metadata' => [
@@ -223,14 +216,12 @@ class SavingsGoalService
 
             $lockedWallet->update(['balance' => $newWalletBalance]);
 
-            $category = $this->categoryService->getSystemCategory('other-income', CategoryType::Income);
-
             Transaction::query()->create([
                 'user_id' => $user->id,
                 'wallet_id' => $lockedWallet->id,
-                'category_id' => $category->id,
+                'category_id' => null,
                 'transfer_id' => null,
-                'type' => TransactionType::Income,
+                'type' => TransactionType::SavingsWithdrawal,
                 'amount' => $normalizedAmount,
                 'balance_after' => $newWalletBalance,
                 'description' => "Savings withdrawal: {$lockedGoal->name}",
@@ -248,6 +239,34 @@ class SavingsGoalService
             ]);
 
             return $lockedGoal->refresh();
+        });
+    }
+
+    public function delete(User $user, SavingsGoal $goal): void
+    {
+        DB::transaction(function () use ($user, $goal): void {
+            /** @var SavingsGoal $lockedGoal */
+            $lockedGoal = SavingsGoal::query()->whereKey($goal->id)->lockForUpdate()->firstOrFail();
+
+            if ($lockedGoal->user_id !== $user->id) {
+                throw new WalletException('Unauthorized savings goal access.');
+            }
+
+            if (Money::isPositive($lockedGoal->current_amount)) {
+                $returnWallet = $lockedGoal->wallet_id !== null
+                    ? Wallet::query()->whereKey($lockedGoal->wallet_id)->where('user_id', $user->id)->active()->first()
+                    : null;
+
+                $returnWallet ??= $user->wallets()->active()->orderByDesc('is_primary')->orderBy('id')->first();
+
+                if ($returnWallet === null) {
+                    throw new WalletException('An active wallet is required to return saved funds before deleting this goal.');
+                }
+
+                $this->withdraw($user, $lockedGoal, $returnWallet, $lockedGoal->current_amount);
+            }
+
+            $lockedGoal->delete();
         });
     }
 }

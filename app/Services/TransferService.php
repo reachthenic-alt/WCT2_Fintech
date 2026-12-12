@@ -40,12 +40,13 @@ class TransferService
         return DB::transaction(function () use ($sender, $senderWallet, $receiver, $normalizedAmount, $note): Transfer {
             $receiverWalletId = $receiver->wallets()
                 ->active()
+                ->where('currency', $senderWallet->currency)
                 ->orderByDesc('is_primary')
                 ->orderBy('id')
                 ->value('id');
 
             if ($receiverWalletId === null) {
-                throw new WalletException('Recipient does not have an active wallet to receive funds.');
+                throw new WalletException("Recipient does not have an active {$senderWallet->currency} wallet to receive funds.");
             }
 
             if ($senderWallet->id === $receiverWalletId) {
@@ -82,6 +83,10 @@ class TransferService
 
             if (! $lockedReceiverWallet->isActive()) {
                 throw new WalletException('Recipient wallet is not active.');
+            }
+
+            if ($lockedSenderWallet->currency !== $lockedReceiverWallet->currency) {
+                throw new WalletException('Cross-currency transfers are not supported.');
             }
 
             if (Money::compare($lockedSenderWallet->balance, $normalizedAmount) < 0) {
