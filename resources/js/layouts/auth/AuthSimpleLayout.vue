@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { Wallet } from '@lucide/vue';
+import ThemeToggle from '@/components/ThemeToggle.vue';
 import { home } from '@/routes';
 
 defineProps<{
@@ -11,9 +12,15 @@ defineProps<{
 
 <template>
     <div
-        class="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10"
+        class="relative flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10"
     >
-        <div class="w-full max-w-sm">
+        <div class="absolute top-4 right-4 sm:top-6 sm:right-6">
+            <ThemeToggle />
+        </div>
+
+        <div
+            class="w-full max-w-sm rounded-xl border border-border bg-card p-6 shadow-xs sm:p-8"
+        >
             <div class="flex flex-col gap-8">
                 <div class="flex flex-col items-center gap-4">
                     <Link

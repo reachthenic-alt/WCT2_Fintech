@@ -386,7 +386,7 @@ function executeDelete(): void {
                             aria-label="Delete goal"
                             @click="confirmDelete(goal)"
                         >
-                            <Trash2 class="size-3.5 text-rose-500" />
+                            <Trash2 class="size-3.5 text-negative" />
                         </Button>
                     </div>
                 </CardContent>

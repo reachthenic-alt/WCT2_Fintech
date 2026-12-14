@@ -9,6 +9,7 @@ import {
     Target,
     Wallet,
 } from '@lucide/vue';
+import ThemeToggle from '@/components/ThemeToggle.vue';
 import { Button } from '@/components/ui/button';
 import { dashboard, login, register } from '@/routes';
 
@@ -78,7 +79,8 @@ const features = [
                     </div>
                 </Link>
 
-                <nav class="flex items-center gap-3">
+                <nav class="flex items-center gap-2 sm:gap-3">
+                    <ThemeToggle />
                     <Button v-if="$page.props.auth.user" as-child>
                         <Link :href="dashboard()">
                             Open Dashboard

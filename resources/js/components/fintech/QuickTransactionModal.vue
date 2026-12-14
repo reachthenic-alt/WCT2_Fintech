@@ -174,7 +174,7 @@ function submit(): void {
                         class="rounded-md px-3 py-1.5 text-sm font-medium transition"
                         :class="
                             form.type === 'expense'
-                                ? 'bg-background text-rose-600 shadow-xs dark:text-rose-400'
+                                ? 'bg-background text-negative shadow-xs'
                                 : 'text-muted-foreground hover:text-foreground'
                         "
                         @click="form.type = 'expense'"
@@ -186,7 +186,7 @@ function submit(): void {
                         class="rounded-md px-3 py-1.5 text-sm font-medium transition"
                         :class="
                             form.type === 'income'
-                                ? 'bg-background text-emerald-600 shadow-xs dark:text-emerald-400'
+                                ? 'bg-background text-positive shadow-xs'
                                 : 'text-muted-foreground hover:text-foreground'
                         "
                         @click="form.type = 'income'"

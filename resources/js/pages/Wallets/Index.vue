@@ -329,7 +329,7 @@ function toggleFreeze(wallet: WalletItem): void {
                                         tx.type === 'income' ||
                                         tx.type === 'transfer_in' ||
                                         tx.type === 'savings_withdrawal'
-                                            ? 'text-emerald-600 dark:text-emerald-400'
+                                            ? 'text-positive'
                                             : 'text-foreground'
                                     "
                                 >
@@ -522,7 +522,7 @@ function toggleFreeze(wallet: WalletItem): void {
                             type="checkbox"
                             class="size-4 rounded border-input"
                         />
-                        <Star class="size-3.5 text-amber-500" />
+                        <Star class="size-3.5 text-warning" />
                         <span>Primary wallet for incoming transfers</span>
                     </label>
 

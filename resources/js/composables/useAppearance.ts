@@ -10,21 +10,60 @@ export type UseAppearanceReturn = {
     updateAppearance: (value: Appearance) => void;
 };
 
+const isValidAppearance = (value: string | null): value is Appearance =>
+    value === 'light' || value === 'dark' || value === 'system';
+
+const getCookieAppearance = (): Appearance | null => {
+    if (typeof document === 'undefined') {
+        return null;
+    }
+
+    const match = document.cookie
+        .split('; ')
+        .find((entry) => entry.startsWith('appearance='));
+    const raw = match ? decodeURIComponent(match.split('=')[1] ?? '') : null;
+
+    return isValidAppearance(raw) ? raw : null;
+};
+
+const getStoredAppearance = (): Appearance | null => {
+    if (typeof window === 'undefined') {
+        return null;
+    }
+
+    try {
+        const stored = localStorage.getItem('appearance');
+        if (isValidAppearance(stored)) {
+            return stored;
+        }
+    } catch {
+        // Ignore storage access errors in restricted environments
+    }
+
+    return getCookieAppearance();
+};
+
+const prefersDark = (): boolean => {
+    if (typeof window === 'undefined') {
+        return true;
+    }
+
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+};
+
+const appearance = ref<Appearance>('dark');
+const systemPrefersDark = ref<boolean>(prefersDark());
+
 export function updateTheme(value: Appearance): void {
     if (typeof window === 'undefined') {
         return;
     }
 
-    if (value === 'system') {
-        const mediaQueryList = window.matchMedia(
-            '(prefers-color-scheme: dark)',
-        );
-        const systemTheme = mediaQueryList.matches ? 'dark' : 'light';
+    const osDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    systemPrefersDark.value = osDark;
 
-        document.documentElement.classList.toggle(
-            'dark',
-            systemTheme === 'dark',
-        );
+    if (value === 'system') {
+        document.documentElement.classList.toggle('dark', osDark);
     } else {
         document.documentElement.classList.toggle('dark', value === 'dark');
     }
@@ -48,26 +87,10 @@ const mediaQuery = () => {
     return window.matchMedia('(prefers-color-scheme: dark)');
 };
 
-const getStoredAppearance = () => {
-    if (typeof window === 'undefined') {
-        return null;
-    }
-
-    return localStorage.getItem('appearance') as Appearance | null;
-};
-
-const prefersDark = (): boolean => {
-    if (typeof window === 'undefined') {
-        return true;
-    }
-
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-};
-
 const handleSystemThemeChange = () => {
-    const currentAppearance = getStoredAppearance();
-
-    updateTheme(currentAppearance || 'dark');
+    const currentAppearance = getStoredAppearance() || 'dark';
+    appearance.value = currentAppearance;
+    updateTheme(currentAppearance);
 };
 
 export function initializeTheme(): void {
@@ -75,30 +98,27 @@ export function initializeTheme(): void {
         return;
     }
 
-    // Initialize theme from saved preference or default to dark...
-    const savedAppearance = getStoredAppearance();
-    updateTheme(savedAppearance || 'dark');
+    const savedAppearance = getStoredAppearance() || 'dark';
+    appearance.value = savedAppearance;
+    updateTheme(savedAppearance);
 
-    // Set up system theme change listener...
     mediaQuery()?.addEventListener('change', handleSystemThemeChange);
 }
 
-const appearance = ref<Appearance>('dark');
-
 export function useAppearance(): UseAppearanceReturn {
     onMounted(() => {
-        const savedAppearance = localStorage.getItem(
-            'appearance',
-        ) as Appearance | null;
+        const savedAppearance = getStoredAppearance();
 
         if (savedAppearance) {
             appearance.value = savedAppearance;
         }
+
+        systemPrefersDark.value = prefersDark();
     });
 
     const resolvedAppearance = computed<ResolvedAppearance>(() => {
         if (appearance.value === 'system') {
-            return prefersDark() ? 'dark' : 'light';
+            return systemPrefersDark.value ? 'dark' : 'light';
         }
 
         return appearance.value;
@@ -107,10 +127,12 @@ export function useAppearance(): UseAppearanceReturn {
     function updateAppearance(value: Appearance) {
         appearance.value = value;
 
-        // Store in localStorage for client-side persistence...
-        localStorage.setItem('appearance', value);
+        try {
+            localStorage.setItem('appearance', value);
+        } catch {
+            // Ignore storage access errors in restricted environments
+        }
 
-        // Store in cookie for SSR...
         setCookie('appearance', value);
 
         updateTheme(value);

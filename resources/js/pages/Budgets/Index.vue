@@ -189,8 +189,8 @@ function executeDelete(): void {
                         class="text-2xl font-bold tabular-nums"
                         :class="
                             Number(overview.totalRemaining) >= 0
-                                ? 'text-emerald-600 dark:text-emerald-400'
-                                : 'text-rose-600 dark:text-rose-400'
+                                ? 'text-positive'
+                                : 'text-negative'
                         "
                     >
                         {{ formatCurrency(overview.totalRemaining) }}
@@ -204,8 +204,8 @@ function executeDelete(): void {
                         class="text-2xl font-bold tabular-nums"
                         :class="
                             overview.exceededCount > 0
-                                ? 'text-rose-600 dark:text-rose-400'
-                                : 'text-emerald-600 dark:text-emerald-400'
+                                ? 'text-negative'
+                                : 'text-positive'
                         "
                     >
                         {{ overview.exceededCount }}
@@ -231,9 +231,9 @@ function executeDelete(): void {
                 :key="budget.id"
                 :class="
                     budget.is_exceeded
-                        ? 'border-rose-500/40'
+                        ? 'border-negative/40'
                         : budget.is_near_limit
-                          ? 'border-amber-500/40'
+                          ? 'border-warning/40'
                           : ''
                 "
             >
@@ -271,7 +271,7 @@ function executeDelete(): void {
                         <Badge
                             v-else-if="budget.is_near_limit"
                             variant="secondary"
-                            class="bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                            class="border border-warning/30 bg-warning/15 text-warning"
                         >
                             Near Limit
                         </Badge>
@@ -308,9 +308,9 @@ function executeDelete(): void {
                                 class="h-full rounded-full transition-all duration-300"
                                 :class="
                                     budget.is_exceeded
-                                        ? 'bg-rose-500'
+                                        ? 'bg-negative'
                                         : budget.is_near_limit
-                                          ? 'bg-amber-500'
+                                          ? 'bg-warning'
                                           : 'bg-primary'
                                 "
                                 :style="{
@@ -326,10 +326,7 @@ function executeDelete(): void {
                                 {{ formatCurrency(budget.remaining_amount) }}
                                 remaining
                             </span>
-                            <span
-                                v-else
-                                class="font-medium text-rose-600 dark:text-rose-400"
-                            >
+                            <span v-else class="font-medium text-negative">
                                 Over budget by
                                 {{
                                     formatCurrency(
@@ -356,7 +353,7 @@ function executeDelete(): void {
                             variant="ghost"
                             @click="confirmDelete(budget)"
                         >
-                            <Trash2 class="size-3.5 text-rose-500" />
+                            <Trash2 class="size-3.5 text-negative" />
                             Delete
                         </Button>
                     </div>

@@ -160,7 +160,7 @@ function executeDelete(): void {
             <!-- Income Categories -->
             <Card>
                 <CardHeader>
-                    <CardTitle class="text-emerald-600 dark:text-emerald-400">
+                    <CardTitle class="text-positive">
                         Income Categories
                     </CardTitle>
                     <CardDescription>
@@ -222,7 +222,7 @@ function executeDelete(): void {
                                 variant="ghost"
                                 @click="confirmDelete(cat)"
                             >
-                                <Trash2 class="size-3.5 text-rose-500" />
+                                <Trash2 class="size-3.5 text-negative" />
                             </Button>
                         </div>
                     </div>
@@ -232,7 +232,7 @@ function executeDelete(): void {
             <!-- Expense Categories -->
             <Card>
                 <CardHeader>
-                    <CardTitle class="text-rose-600 dark:text-rose-400">
+                    <CardTitle class="text-negative">
                         Expense Categories
                     </CardTitle>
                     <CardDescription>
@@ -295,7 +295,7 @@ function executeDelete(): void {
                                 variant="ghost"
                                 @click="confirmDelete(cat)"
                             >
-                                <Trash2 class="size-3.5 text-rose-500" />
+                                <Trash2 class="size-3.5 text-negative" />
                             </Button>
                         </div>
                     </div>

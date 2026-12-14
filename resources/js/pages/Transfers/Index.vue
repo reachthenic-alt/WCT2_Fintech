@@ -210,7 +210,7 @@ function submitTransfer(): void {
                                     Number(form.amount) >
                                         Number(selectedWallet.balance)
                                 "
-                                class="text-xs text-rose-600 dark:text-rose-400"
+                                class="text-xs text-negative"
                             >
                                 Amount exceeds your available balance of
                                 {{
@@ -276,8 +276,8 @@ function submitTransfer(): void {
                                         class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full"
                                         :class="
                                             transfer.direction === 'received'
-                                                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                                                : 'bg-sky-500/10 text-sky-600 dark:text-sky-400'
+                                                ? 'bg-positive/10 text-positive'
+                                                : 'bg-primary/10 text-primary'
                                         "
                                     >
                                         <ArrowDownLeft
@@ -336,7 +336,7 @@ function submitTransfer(): void {
                                         class="text-sm font-bold tabular-nums"
                                         :class="
                                             transfer.direction === 'received'
-                                                ? 'text-emerald-600 dark:text-emerald-400'
+                                                ? 'text-positive'
                                                 : 'text-foreground'
                                         "
                                     >

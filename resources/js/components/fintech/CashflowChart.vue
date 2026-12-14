@@ -35,7 +35,7 @@ function barHeight(value: number): number {
                 <span class="text-muted-foreground">Inflow</span>
             </div>
             <div class="flex items-center gap-1.5">
-                <span class="size-2.5 rounded-full bg-rose-500/85" />
+                <span class="size-2.5 rounded-full bg-negative/85" />
                 <span class="text-muted-foreground">Outflow</span>
             </div>
         </div>
@@ -55,7 +55,7 @@ function barHeight(value: number): number {
                         :title="`Inflow: ${formatCurrency(item.income)}`"
                     />
                     <div
-                        class="w-3.5 rounded-t-sm bg-rose-500/85 transition-all duration-300 group-hover:bg-rose-400 sm:w-4"
+                        class="w-3.5 rounded-t-sm bg-negative/85 transition-all duration-300 group-hover:bg-negative sm:w-4"
                         :style="{ height: `${barHeight(item.expenses)}px` }"
                         :title="`Outflow: ${formatCurrency(item.expenses)}`"
                     />

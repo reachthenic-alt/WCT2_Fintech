@@ -93,7 +93,7 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                     variant="outline"
                     @click="openQuickModal('income')"
                 >
-                    <PlusCircle class="size-4 text-emerald-600" />
+                    <PlusCircle class="size-4 text-positive" />
                     Add Income
                 </Button>
                 <Button
@@ -101,7 +101,7 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                     variant="outline"
                     @click="openQuickModal('expense')"
                 >
-                    <MinusCircle class="size-4 text-rose-600" />
+                    <MinusCircle class="size-4 text-negative" />
                     Add Expense
                 </Button>
                 <Button size="sm" as-child>
@@ -141,10 +141,10 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                 <CardHeader class="pb-2">
                     <CardDescription class="flex items-center justify-between">
                         <span>Monthly Inflow</span>
-                        <ArrowDownLeft class="size-4 text-emerald-600" />
+                        <ArrowDownLeft class="size-4 text-positive" />
                     </CardDescription>
                     <CardTitle
-                        class="text-2xl font-bold text-emerald-600 tabular-nums dark:text-emerald-400"
+                        class="text-2xl font-bold text-positive tabular-nums"
                     >
                         {{ formatCurrency(summary.kpis.monthlyIncome) }}
                     </CardTitle>
@@ -161,10 +161,10 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                 <CardHeader class="pb-2">
                     <CardDescription class="flex items-center justify-between">
                         <span>Monthly Outflow</span>
-                        <ArrowUpRight class="size-4 text-rose-600" />
+                        <ArrowUpRight class="size-4 text-negative" />
                     </CardDescription>
                     <CardTitle
-                        class="text-2xl font-bold text-rose-600 tabular-nums dark:text-rose-400"
+                        class="text-2xl font-bold text-negative tabular-nums"
                     >
                         {{ formatCurrency(summary.kpis.monthlyExpenses) }}
                     </CardTitle>
@@ -184,16 +184,14 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                         <span>Net Cashflow</span>
                         <TrendingUp
                             v-if="netIsPositive"
-                            class="size-4 text-emerald-600"
+                            class="size-4 text-positive"
                         />
-                        <TrendingDown v-else class="size-4 text-rose-600" />
+                        <TrendingDown v-else class="size-4 text-negative" />
                     </CardDescription>
                     <CardTitle
                         class="text-2xl font-bold tabular-nums"
                         :class="
-                            netIsPositive
-                                ? 'text-emerald-600 dark:text-emerald-400'
-                                : 'text-rose-600 dark:text-rose-400'
+                            netIsPositive ? 'text-positive' : 'text-negative'
                         "
                     >
                         {{
@@ -305,7 +303,7 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                                             tx.type === 'income' ||
                                             tx.type === 'transfer_in' ||
                                             tx.type === 'savings_withdrawal'
-                                                ? 'text-emerald-600 dark:text-emerald-400'
+                                                ? 'text-positive'
                                                 : 'text-foreground'
                                         "
                                     >
@@ -477,7 +475,7 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                                         {{ budget.category.name }}
                                         <AlertTriangle
                                             v-if="budget.is_exceeded"
-                                            class="size-3.5 text-rose-500"
+                                            class="size-3.5 text-negative"
                                         />
                                     </span>
                                     <span
@@ -499,9 +497,9 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                                         class="h-full rounded-full transition-all"
                                         :class="
                                             budget.is_exceeded
-                                                ? 'bg-rose-500'
+                                                ? 'bg-negative'
                                                 : budget.is_near_limit
-                                                  ? 'bg-amber-500'
+                                                  ? 'bg-warning'
                                                   : 'bg-primary'
                                         "
                                         :style="{

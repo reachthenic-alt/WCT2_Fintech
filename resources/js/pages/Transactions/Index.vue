@@ -179,7 +179,7 @@ function executeDelete(): void {
                 <CardHeader class="pb-1">
                     <CardDescription>Filtered Inflow</CardDescription>
                     <CardTitle
-                        class="text-xl font-bold text-emerald-600 tabular-nums dark:text-emerald-400"
+                        class="text-xl font-bold text-positive tabular-nums"
                     >
                         +{{ formatCurrency(filteredTotals.income) }}
                     </CardTitle>
@@ -189,7 +189,7 @@ function executeDelete(): void {
                 <CardHeader class="pb-1">
                     <CardDescription>Filtered Outflow</CardDescription>
                     <CardTitle
-                        class="text-xl font-bold text-rose-600 tabular-nums dark:text-rose-400"
+                        class="text-xl font-bold text-negative tabular-nums"
                     >
                         -{{ formatCurrency(filteredTotals.expenses) }}
                     </CardTitle>
@@ -361,7 +361,7 @@ function executeDelete(): void {
                                     class="shrink-0 font-semibold tabular-nums"
                                     :class="
                                         tx.is_credit
-                                            ? 'text-emerald-600 dark:text-emerald-400'
+                                            ? 'text-positive'
                                             : 'text-foreground'
                                     "
                                 >
@@ -429,7 +429,7 @@ function executeDelete(): void {
                                         @click="confirmDelete(tx)"
                                     >
                                         <Trash2
-                                            class="size-3.5 text-rose-500"
+                                            class="size-3.5 text-negative"
                                         />
                                         Delete
                                     </Button>
@@ -519,7 +519,7 @@ function executeDelete(): void {
                                             class="font-semibold tabular-nums"
                                             :class="
                                                 tx.is_credit
-                                                    ? 'text-emerald-600 dark:text-emerald-400'
+                                                    ? 'text-positive'
                                                     : 'text-foreground'
                                             "
                                         >
@@ -564,7 +564,7 @@ function executeDelete(): void {
                                                 @click="confirmDelete(tx)"
                                             >
                                                 <Trash2
-                                                    class="size-3.5 text-rose-500"
+                                                    class="size-3.5 text-negative"
                                                 />
                                             </Button>
                                         </div>

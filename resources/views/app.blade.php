@@ -1,30 +1,31 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"  @class(['dark' => ($appearance ?? 'system') == 'dark'])>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'dark') == 'dark'])>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        {{-- Inline script to detect system dark mode preference and apply it immediately --}}
+        {{-- Inline script to apply saved Light/Dark/System preference before first paint --}}
         <script>
             (function() {
-                const appearance = '{{ $appearance ?? "dark" }}';
+                var saved = null;
+                try {
+                    saved = window.localStorage.getItem('appearance');
+                } catch (e) {}
 
-                if (appearance === 'dark') {
-                    document.documentElement.classList.add('dark');
-                } else if (appearance === 'system') {
-                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var appearance = saved || '{{ $appearance ?? "dark" }}';
+                var isDark = appearance === 'dark' || (
+                    appearance === 'system' &&
+                    window.matchMedia('(prefers-color-scheme: dark)').matches
+                );
 
-                    if (prefersDark) {
-                        document.documentElement.classList.add('dark');
-                    }
-                }
+                document.documentElement.classList.toggle('dark', isDark);
             })();
         </script>
 
-        {{-- Inline style to set the HTML background color based on our theme in app.css --}}
+        {{-- Inline style to set the HTML background color matching app.css tokens --}}
         <style>
             html {
-                background-color: oklch(0.985 0.004 252);
+                background-color: oklch(0.962 0.008 250);
             }
 
             html.dark {
@@ -40,7 +41,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            <title>{{ config('app.name', 'FinTech') }}</title>
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">
