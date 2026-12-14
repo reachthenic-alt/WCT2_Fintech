@@ -5,7 +5,7 @@ import { Wallet } from '@lucide/vue';
 <template>
     <div class="flex items-center gap-2.5">
         <div
-            class="flex aspect-square size-8 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs dark:bg-emerald-500"
+            class="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs"
         >
             <Wallet class="size-4.5" />
         </div>

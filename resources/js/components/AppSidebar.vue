@@ -90,9 +90,9 @@ const mainNavItems: NavItem[] = [
 
         <SidebarFooter>
             <div
-                class="mx-2 mb-2 flex items-center gap-2 rounded-lg border border-sidebar-border/80 bg-sidebar-accent/40 px-2.5 py-2 text-[11px] text-muted-foreground group-data-[collapsible=icon]:hidden"
+                class="mx-2 mb-2 flex items-center gap-2 rounded-lg border border-sidebar-border/80 bg-sidebar-accent/50 px-2.5 py-2 text-[11px] text-muted-foreground group-data-[collapsible=icon]:hidden"
             >
-                <ShieldCheck class="size-3.5 shrink-0 text-emerald-600" />
+                <ShieldCheck class="size-3.5 shrink-0 text-primary" />
                 <span>Simulated Wallet Ledger</span>
             </div>
             <NavUser />

@@ -278,7 +278,7 @@ function executeDelete(): void {
                         <Badge
                             v-else
                             variant="secondary"
-                            class="gap-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                            class="gap-1 border border-primary/25 bg-primary/10 text-primary"
                         >
                             <CheckCircle2 class="size-3" />
                             On Track
@@ -311,7 +311,7 @@ function executeDelete(): void {
                                         ? 'bg-rose-500'
                                         : budget.is_near_limit
                                           ? 'bg-amber-500'
-                                          : 'bg-emerald-500'
+                                          : 'bg-primary'
                                 "
                                 :style="{
                                     width: `${Math.min(100, budget.percentage_used)}%`,

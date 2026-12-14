@@ -53,20 +53,16 @@ const features = [
 </script>
 
 <template>
-    <div
-        class="min-h-screen bg-gradient-to-b from-emerald-50/60 via-background to-background text-foreground dark:from-emerald-950/20"
-    >
+    <div class="min-h-screen bg-background text-foreground">
         <Head title="FinTech — Digital Wallet & Personal Finance" />
 
-        <header
-            class="border-b border-border/60 bg-background/80 backdrop-blur"
-        >
+        <header class="border-b border-border bg-card/80">
             <div
                 class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
             >
                 <Link :href="dashboard()" class="flex items-center gap-2.5">
                     <div
-                        class="flex size-9 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs"
+                        class="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs"
                     >
                         <Wallet class="size-5" />
                     </div>
@@ -75,9 +71,9 @@ const features = [
                             >FinTech</span
                         >
                         <span
-                            class="ml-2 hidden rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 sm:inline-block dark:text-emerald-400"
+                            class="ml-2 hidden rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary sm:inline-block"
                         >
-                            Simulated Wallet
+                            Digital Wallet
                         </span>
                     </div>
                 </Link>
@@ -105,16 +101,16 @@ const features = [
             <section class="grid items-center gap-10 lg:grid-cols-12">
                 <div class="space-y-6 lg:col-span-7">
                     <div
-                        class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300"
+                        class="inline-flex items-center gap-2 rounded-md border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
                     >
                         <ShieldCheck class="size-3.5" />
-                        WCT Final Project • Simulated Personal Finance Platform
+                        WCT Final Project • Personal Finance Control Center
                     </div>
 
                     <h1
                         class="text-4xl font-bold tracking-tight text-balance sm:text-5xl"
                     >
-                        Every dollar accounted for, in one calm digital wallet.
+                        Precision personal finance and digital wallet control.
                     </h1>
 
                     <p
@@ -149,14 +145,14 @@ const features = [
 
                 <div class="lg:col-span-5">
                     <div
-                        class="rounded-2xl border border-border bg-card p-6 shadow-sm"
+                        class="rounded-xl border border-border bg-card p-6 shadow-xs"
                     >
                         <div
                             class="mb-4 flex items-center justify-between border-b border-border pb-4"
                         >
                             <div>
                                 <p
-                                    class="text-xs font-medium text-muted-foreground"
+                                    class="text-xs font-medium tracking-wide text-muted-foreground uppercase"
                                 >
                                     Primary Wallet Preview
                                 </p>
@@ -167,7 +163,7 @@ const features = [
                                 </p>
                             </div>
                             <span
-                                class="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400"
+                                class="rounded-md border border-primary/25 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
                             >
                                 Active • USD
                             </span>
@@ -178,7 +174,7 @@ const features = [
                                 Seeded Demo Accounts
                             </p>
                             <div
-                                class="rounded-lg border border-border/80 bg-muted/40 p-3 text-xs"
+                                class="rounded-lg border border-border bg-muted/40 p-3 text-xs"
                             >
                                 <div class="font-medium text-foreground">
                                     Alex Morgan (Primary Demo)
@@ -189,7 +185,7 @@ const features = [
                                 </div>
                             </div>
                             <div
-                                class="rounded-lg border border-border/80 bg-muted/40 p-3 text-xs"
+                                class="rounded-lg border border-border bg-muted/40 p-3 text-xs"
                             >
                                 <div class="font-medium text-foreground">
                                     Maya Lin (Transfer Peer)
@@ -212,10 +208,10 @@ const features = [
                 <div
                     v-for="feature in features"
                     :key="feature.title"
-                    class="rounded-xl border border-border bg-card p-5 transition hover:border-emerald-500/40"
+                    class="rounded-xl border border-border bg-card p-5 transition hover:border-primary/40"
                 >
                     <div
-                        class="mb-3 flex size-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                        class="mb-3 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary"
                     >
                         <component :is="feature.icon" class="size-5" />
                     </div>

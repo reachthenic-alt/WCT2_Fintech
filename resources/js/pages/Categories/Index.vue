@@ -51,14 +51,14 @@ const expenseCategories = computed(() =>
 );
 
 const colorPresets = [
+    '#2563EB',
+    '#0284C7',
+    '#4F46E5',
+    '#7C3AED',
     '#059669',
     '#0F766E',
-    '#0284C7',
-    '#2563EB',
-    '#7C3AED',
     '#DB2777',
     '#EA580C',
-    '#B45309',
     '#DC2626',
     '#475569',
 ];
@@ -72,14 +72,14 @@ const deleteProcessing = ref(false);
 const form = useForm({
     name: '',
     type: 'expense' as 'income' | 'expense',
-    color: '#0F766E',
+    color: '#2563EB',
 });
 
 function openCreate(): void {
     editingCategory.value = null;
     form.name = '';
     form.type = 'expense';
-    form.color = '#0F766E';
+    form.color = '#2563EB';
     form.clearErrors();
     modalOpen.value = true;
 }

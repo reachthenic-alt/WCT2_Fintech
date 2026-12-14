@@ -62,11 +62,11 @@ const props = defineProps<{
 }>();
 
 const colorPresets = [
-    '#0F766E',
-    '#059669',
+    '#2563EB',
     '#0284C7',
+    '#4F46E5',
     '#7C3AED',
-    '#DB2777',
+    '#0F766E',
     '#EA580C',
 ];
 
@@ -85,7 +85,7 @@ const goalForm = useForm({
     wallet_id: '',
     target_date: '',
     status: 'active' as 'active' | 'completed' | 'paused',
-    color: '#0F766E',
+    color: '#2563EB',
     initial_deposit: '',
 });
 
@@ -101,7 +101,7 @@ function openCreate(): void {
     goalForm.wallet_id = props.wallets[0] ? String(props.wallets[0].id) : '';
     goalForm.target_date = '';
     goalForm.status = 'active';
-    goalForm.color = '#0F766E';
+    goalForm.color = '#2563EB';
     goalForm.initial_deposit = '';
     goalForm.clearErrors();
     modalOpen.value = true;
@@ -217,11 +217,11 @@ function executeDelete(): void {
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card>
+            <Card class="border-t-2 border-primary/30 border-t-primary">
                 <CardHeader class="pb-1">
                     <CardDescription>Total Saved</CardDescription>
                     <CardTitle
-                        class="text-2xl font-bold text-emerald-600 tabular-nums dark:text-emerald-400"
+                        class="text-2xl font-bold text-primary tabular-nums"
                     >
                         {{ formatCurrency(overview.totalSaved) }}
                     </CardTitle>

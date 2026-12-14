@@ -115,13 +115,11 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
 
         <!-- KPI Strip -->
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <Card
-                class="border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-card to-card"
-            >
+            <Card class="border-t-2 border-primary/30 border-t-primary bg-card">
                 <CardHeader class="pb-2">
                     <CardDescription class="flex items-center justify-between">
                         <span>Total Wallet Balance</span>
-                        <Wallet class="size-4 text-emerald-600" />
+                        <Wallet class="size-4 text-primary" />
                     </CardDescription>
                     <CardTitle class="text-3xl font-bold tabular-nums">
                         {{ formatCurrency(summary.kpis.totalBalance) }}
@@ -504,7 +502,7 @@ const netIsPositive = computed(() => Number(props.summary.kpis.netChange) >= 0);
                                                 ? 'bg-rose-500'
                                                 : budget.is_near_limit
                                                   ? 'bg-amber-500'
-                                                  : 'bg-emerald-500'
+                                                  : 'bg-primary'
                                         "
                                         :style="{
                                             width: `${Math.min(100, budget.percentage_used)}%`,

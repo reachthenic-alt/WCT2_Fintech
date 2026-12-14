@@ -164,9 +164,7 @@ function toggleFreeze(wallet: WalletItem): void {
             </Button>
         </div>
 
-        <Card
-            class="border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-card to-card"
-        >
+        <Card class="border-t-2 border-primary/30 border-t-primary bg-card">
             <CardHeader class="pb-2">
                 <CardDescription>Combined Virtual Balance</CardDescription>
                 <CardTitle class="text-3xl font-bold tabular-nums sm:text-4xl">

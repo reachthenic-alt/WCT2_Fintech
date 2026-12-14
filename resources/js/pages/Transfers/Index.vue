@@ -88,7 +88,7 @@ function submitTransfer(): void {
                 </h1>
                 <Badge
                     variant="secondary"
-                    class="gap-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                    class="gap-1 border border-primary/25 bg-primary/10 text-primary"
                 >
                     <ShieldCheck class="size-3.5" />
                     Atomic Simulated Transfer
@@ -181,8 +181,8 @@ function submitTransfer(): void {
                                         class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition"
                                         :class="
                                             form.recipient_email === peer.email
-                                                ? 'border-emerald-500 bg-emerald-500/15 font-medium text-emerald-700 dark:text-emerald-300'
-                                                : 'border-border bg-muted/40 hover:border-emerald-500/50 hover:bg-emerald-500/10'
+                                                ? 'border-primary bg-primary/15 font-medium text-primary'
+                                                : 'border-border bg-muted/40 hover:border-primary/50 hover:bg-primary/10'
                                         "
                                         @click="pickRecipient(peer.email)"
                                     >
